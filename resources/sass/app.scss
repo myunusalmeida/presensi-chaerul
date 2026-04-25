@@ -1,0 +1,338 @@
+// Variables
+@import "variables";
+
+// Bootstrap
+@import "bootstrap/scss/bootstrap";
+
+// @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+
+:root {
+    --primary-color: #4564e5;
+    --soft-blue: #eceffc;
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 68px;
+}
+
+* {
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    width: 100%;
+}
+
+.fs-7 {
+    font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: none;
+}
+
+.form-control,
+.form-select,
+.btn {
+    border-radius: 10px;
+    padding: 10px 18px;
+}
+
+.bg-light {
+    background-color: var(--soft-blue) !important;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-sm {
+    padding: 8px 16px !important;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.sidebar {
+    height: 100vh;
+    overflow-y: auto;
+}
+
+// ── Sidebar desktop: fixed agar selalu mengikuti scroll ───────────────────────
+@media screen and (min-width: 768px) {
+    #sidebarWrapper {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        width: var(--sidebar-width);
+        height: 100vh;
+        overflow-y: auto;
+        z-index: 300;
+        transition: width 0.25s ease;
+    }
+
+    #contentCol {
+        margin-left: var(--sidebar-width);
+        transition: margin-left 0.25s ease;
+        min-width: 0;
+        flex: 1;
+    }
+
+    // ── Collapsed state ───────────────────────────────────────────────────────
+    body.sidebar-collapsed #sidebarWrapper {
+        width: var(--sidebar-collapsed-width) !important;
+    }
+    body.sidebar-collapsed #contentCol {
+        margin-left: var(--sidebar-collapsed-width) !important;
+    }
+
+    // Sembunyikan teks, tampilkan hanya ikon
+    body.sidebar-collapsed .sidebar-btn {
+        font-size: 0 !important;
+        gap: 0 !important;
+        justify-content: center !important;
+        padding: 10px 8px !important;
+    }
+    body.sidebar-collapsed .sidebar-btn svg {
+        width: 22px !important;
+        height: 22px !important;
+        flex-shrink: 0;
+    }
+    body.sidebar-collapsed .sidebar-text {
+        font-size: 0 !important;
+        margin-bottom: 2px !important;
+        height: 6px !important;
+    }
+    body.sidebar-collapsed .sidebar-brand-text {
+        display: none !important;
+    }
+
+    // ── Tombol floating collapse ──────────────────────────────────────────────
+    #collapseToggle {
+        position: fixed;
+        left: calc(var(--sidebar-width) - 12px);
+        top: 24px;
+        z-index: 400;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #fff;
+        border: 1.5px solid #dee2e6;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        min-height: unset;
+        cursor: pointer;
+        transition:
+            left 0.25s ease,
+            background 0.15s,
+            box-shadow 0.15s;
+
+        svg {
+            transition: transform 0.25s ease;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            background: var(--soft-blue);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+    }
+
+    body.sidebar-collapsed #collapseToggle {
+        left: calc(var(--sidebar-collapsed-width) - 12px);
+    }
+
+    body.sidebar-collapsed #collapseToggle svg {
+        transform: rotate(180deg);
+    }
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 2px;
+}
+
+/* Track */
+.sidebar::-webkit-scrollbar-track {
+    border-radius: 4px;
+    background-color: #f0f0f0;
+}
+
+/* Handle */
+.sidebar::-webkit-scrollbar-thumb {
+    background: #d1d1d1;
+    border-radius: 4px;
+    width: 2px;
+}
+
+/* Handle on hover */
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #dbdbdb;
+}
+
+.sidebar .sidebar-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+@media screen and (max-width: 767px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 78%;
+        max-width: 280px;
+        height: 100vh !important;
+        z-index: 500;
+        transition: left 0.3s ease;
+        padding: 1rem !important;
+        box-shadow: 4px 0 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar.sidebar-mobile-open {
+        left: 0;
+    }
+
+    main {
+        min-height: unset !important;
+        height: auto !important;
+    }
+
+    #contentCol {
+        margin-left: 0 !important;
+    }
+
+    // Tombol minimum touch target 44px
+    .btn {
+        min-height: 44px;
+        justify-content: center;
+    }
+
+    // Sidebar button tetap rata kiri
+    .sidebar .sidebar-btn {
+        justify-content: flex-start;
+    }
+
+    .btn-sm {
+        min-height: 38px !important;
+    }
+
+    // Heading lebih kecil di mobile
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    // Card dashboard lebih compact di HP kecil
+    .card-dashboard {
+        padding: 12px !important;
+    }
+
+    .card-dashboard h4 {
+        font-size: 1rem !important;
+    }
+
+    .card-dashboard p {
+        font-size: 0.85rem !important;
+    }
+
+    .icon {
+        width: 38px;
+        height: 38px;
+
+        i {
+            font-size: 18px;
+        }
+    }
+}
+
+.sidebar .sidebar-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.sidebar .sidebar-btn.active,
+.sidebar .sidebar-btn:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.sidebar-text {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+main {
+    min-height: 100vh;
+}
+
+.table th,
+.table td {
+    white-space: nowrap;
+}
+
+.card {
+    border-radius: 10px !important;
+}
+
+.card-dashboard {
+    border: 1px solid transparent;
+    padding: 20px;
+    transition: 0.3s ease-in-out;
+}
+
+.card-dashboard:hover {
+    border-color: var(--primary-color);
+}
+
+@media screen and (max-width: 768px) {
+    .card-dashboard {
+        padding: 14px;
+    }
+
+    .card-dashboard p {
+        font-size: 14px;
+    }
+
+    .card-dashboard h4 {
+        font-size: 18px;
+    }
+}
+
+.icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--soft-blue);
+    color: var(--primary-color);
+
+    i {
+        font-size: 24px;
+    }
+}
